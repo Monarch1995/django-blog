@@ -1,0 +1,19 @@
+<!-- 文件路径：blog/templates/blog/post_detail.html -->
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} - RUNOOB 博客{% endblock %}
+
+{% block content %}
+<article class="post-view">
+    <span class="category-tag">{{ post.category.name }}</span>
+    <h1>{{ post.title }}</h1>
+    <time>{{ post.created_at|date:"Y-m-d" }}</time>
+
+    <!-- 正文使用 |safe 过滤器渲染 HTML（Admin 中输入的 HTML 内容） -->
+    <div class="content">
+        {{ post.content|safe }}
+    </div>
+
+    <a href="{% url 'index' %}" class="back-link">← 返回首页</a>
+</article>
+{% endblock %}
